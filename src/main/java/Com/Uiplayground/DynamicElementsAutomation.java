@@ -1,0 +1,86 @@
+package Com.Uiplayground;
+
+import java.util.List;
+
+import org.openqa.selenium.By;
+import org.openqa.selenium.WebDriver;
+import org.openqa.selenium.WebElement;
+import org.openqa.selenium.chrome.ChromeDriver;
+
+public class DynamicElementsAutomation {
+
+	public static void main(String[] args) throws InterruptedException {
+		WebDriver wd = new ChromeDriver();
+		wd.get("http://uiplayground.techwithjatin.com/");
+		Thread.sleep(5000);
+		
+		By DynamicMenuLinkLocator = By.xpath("//span[contains(text(),'Dynamic Elements')]/..");
+		WebElement DynamicMenuLink = wd.findElement(DynamicMenuLinkLocator);
+		DynamicMenuLink.click();
+		  
+		
+		By AddItemButtonLocator = By.xpath("//button[@data-testid='btn-add-item']");
+		WebElement AddItemButton = wd.findElement(AddItemButtonLocator);
+		AddItemButton.click();
+		Thread.sleep(5000);
+		AddItemButton.click();
+		Thread.sleep(5000);
+		AddItemButton.click();
+		Thread.sleep(5000);
+		
+		
+		By SwiggyCardLocator = By.xpath("//div[@class='swiggy-card']");
+		WebElement SwiggyCard = wd.findElement(SwiggyCardLocator);
+		System.out.println(SwiggyCard.getText());
+		
+		//----list of item---
+		
+
+		By SwiggyCardLocator1 = By.xpath("//div[@class='swiggy-card']");
+		List<WebElement> Fooditemlist = wd.findElements(SwiggyCardLocator1);
+		for(WebElement fooditem : Fooditemlist) 
+		{
+		System.out.println(fooditem.getText());
+		}
+		
+		
+//  -------------Chaining of webelement---
+		By SwiggyCardLocator2 = By.xpath("//div[@class='swiggy-card']");
+		List<WebElement> Fooditemlist1 = wd.findElements(SwiggyCardLocator2);
+		for(WebElement fooditem : Fooditemlist1) 
+		{
+			By FoodItemNameLocator = By.xpath(".//div[@class='swiggy-name']");
+			WebElement FoodItemName = fooditem.findElement(FoodItemNameLocator);
+			//System.out.println(FoodItemName.getText());
+		
+			
+			By FoodItemPriceLocator = By.xpath(".//span[@class='swiggy-price']");
+			WebElement FoodItemPrice = fooditem.findElement(FoodItemPriceLocator);
+			System.out.println(FoodItemName.getText()+ ":" +" "+ FoodItemPrice.getText());
+		}
+		
+		
+		
+		By LiveCounterLocator = By.className("counter-badge");
+		WebElement LiveCounter = wd.findElement(LiveCounterLocator);
+		System.out.println(LiveCounter.getText());
+		
+      
+		By TogglebuttonVisibilityLocator = By.xpath("//button[@data-testid='btn-toggle-visibility']");
+		WebElement ToggleButton = wd.findElement(TogglebuttonVisibilityLocator);
+		ToggleButton.click();
+		
+		By VisibilityButtonStateLocator = By.xpath("//span[@data-testid='visibility-state']");
+		WebElement VisibilityState = wd.findElement(VisibilityButtonStateLocator);
+		System.out.println("Visibilty state of Button: "+VisibilityState.getText());
+		
+//		By TogglebuttonVisibilityLocator1 = By.xpath("//button[@data-testid='btn-toggle-visibility']");
+//		WebElement ToggleButton1 = wd.findElement(TogglebuttonVisibilityLocator1);
+//		ToggleButton1.click();
+//		
+//		By VisibilityButtonStateLocator1 = By.xpath("//span[@data-testid='visibility-state']");
+//		WebElement VisibilityState1 = wd.findElement(VisibilityButtonStateLocator1);
+//		System.out.println("Visibilty state of Button: "+VisibilityState1.getText());
+	}
+
+}
